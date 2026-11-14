@@ -10,8 +10,10 @@ import static android.provider.Settings.System.DISPLAY_COLOR_MODE;
 import static com.xiaomi.settings.display.DfWrapper.DfParams;
 
 import android.app.Service;
+import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
+import android.content.IntentFilter;
 import android.database.ContentObserver;
 import android.os.Handler;
 import android.os.IBinder;
@@ -27,7 +29,7 @@ public class ColorModeService extends Service {
     private static final boolean DEBUG = true;
 
     private static final int DEFAULT_COLOR_MODE = SystemProperties.getInt(
-            "persist.sys.sf.native_mode", 0);
+            "persist.sys.sf.native_mode", 258);
 
     /* color mode -> displayfeature (mode, value, cookie) */
     private static final Map<Integer, DfParams> COLOR_MAP = Map.of(
@@ -50,12 +52,20 @@ public class ColorModeService extends Service {
         }
     };
 
+    private final BroadcastReceiver mScreenOnReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            setCurrentColorMode();
+        }
+    };
+
     @Override
     public void onCreate() {
         super.onCreate();
         Log.e(TAG, "onCreate");
         getContentResolver().registerContentObserver(Settings.System.getUriFor(DISPLAY_COLOR_MODE),
                     false, mSettingObserver, UserHandle.USER_CURRENT);
+        registerReceiver(mScreenOnReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
         setCurrentColorMode();
     }
 
@@ -69,6 +79,7 @@ public class ColorModeService extends Service {
     public void onDestroy() {
         Log.e(TAG, "onDestroy");
         getContentResolver().unregisterContentObserver(mSettingObserver);
+        unregisterReceiver(mScreenOnReceiver);
         super.onDestroy();
     }
 
