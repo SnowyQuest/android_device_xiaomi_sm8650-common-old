@@ -61,6 +61,7 @@ ro.bluetooth.a2dp_offload.supported=true
 
 # Camera
 camera.disable_zsl_mode=true
+ro.hardware.camera=xiaomi
 ro.camera.enableCamera1MaxZsl=1
 
 # DPM
