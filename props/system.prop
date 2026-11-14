@@ -1,6 +1,9 @@
 # Device
 ro.product.mod_device=zorn_global
 
+# Logd
+ro.logd.size=8M
+
 # QTI
 ro.vendor.qti.va_aosp.support=1
 
