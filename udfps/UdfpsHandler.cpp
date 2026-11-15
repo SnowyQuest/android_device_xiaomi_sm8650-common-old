@@ -4,7 +4,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-#define LOG_TAG "UdfpsHandler.zorn"
+#define LOG_TAG "UdfpsHandler.xiaomi_sm8650"
 
 #include <aidl/android/hardware/biometrics/fingerprint/BnFingerprint.h>
 #include <android-base/logging.h>
@@ -74,7 +74,7 @@ struct disp_base displayBasePrimary = {
 
 }  // anonymous namespace
 
-class ZornUdfpsHandler : public UdfpsHandler {
+class XiaomiSM8650UdfpsHandler : public UdfpsHandler {
   public:
     void init(fingerprint_device_t* device) {
         mDevice = device;
@@ -230,7 +230,7 @@ class ZornUdfpsHandler : public UdfpsHandler {
 };
 
 static UdfpsHandler* create() {
-    return new ZornUdfpsHandler();
+    return new XiaomiSM8650UdfpsHandler();
 }
 
 static void destroy(UdfpsHandler* handler) {
