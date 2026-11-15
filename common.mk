@@ -284,7 +284,6 @@ PRODUCT_PACKAGES += \
     FrameworkOverlaySM8650 \
     LineageSDKOverlaySM8650 \
     LineageSettingsOverlaySM8650 \
-    NfcOverlaySM8650 \
     SecureElementOverlaySM8650 \
     TelephonyOverlaySM8650
 
