@@ -163,7 +163,6 @@ TARGET_KERNEL_EXT_MODULES := \
     qcom/opensource/bt-kernel \
     qcom/opensource/spu-kernel \
     qcom/opensource/mm-sys-kernel/ubwcp \
-    xiaomi/touch-driver/o11 \
     nxp/opensource/driver \
     st/opensource/driver \
     st/opensource/eSE-driver
