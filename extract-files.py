@@ -305,6 +305,14 @@ blob_fixups: blob_fixups_user_type = {
         .clear_symbol_version('AHardwareBuffer_lockPlanes')
         .clear_symbol_version('AHardwareBuffer_release')
         .clear_symbol_version('AHardwareBuffer_unlock'),
+    'odm/lib64/libframecapturemanager.so': blob_fixup()
+        .call(
+            blob_fixup_graphic_buffer_size,
+            [
+                '_ZN7android18DisplayDumpManager8InitAidlEv',
+                '_ZN7android18DisplayDumpManager8InitHidlEv',
+            ],
+    ),
     'odm/lib64/libsnpe_config.so': blob_fixup()
         .add_needed('liblog.so'),
     (
@@ -337,6 +345,11 @@ blob_fixups: blob_fixups_user_type = {
         'vendor/lib64/libqms_client.so',
     ): blob_fixup()
         .add_needed('libbinder_shim.so'),
+    'vendor/lib64/libgpu_tonemapper.so': blob_fixup()
+        .call(
+            blob_fixup_graphic_buffer_size,
+            ['_ZN15EGLImageWrapper4wrapEPKv'],
+    ),
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so'),
     'vendor/lib64/libqcrilNrVoiceModule.so': blob_fixup()
